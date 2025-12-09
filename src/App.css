@@ -1,0 +1,125 @@
+.App {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+h1 {
+    font-size: 3.2em;
+    line-height: 1.1;
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.card {
+    padding: 2.5em;
+    /* パディングを少し広げる */
+    background-color: #1a1a1a;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 320px;
+}
+
+.result-area {
+    height: 180px;
+    /* 絵文字が入る分、高さを広げる */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.emoji-display {
+    font-size: 5em;
+    /* 絵文字を大きく！ */
+    line-height: 1.1;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.name-display {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.placeholder {
+    color: #555;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.decide-button {
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 0.8em 2em;
+    font-size: 1.2em;
+    font-weight: 600;
+    font-family: inherit;
+    background-color: #ff7e5f;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    width: 100%;
+    /* ボタンをカード幅いっぱいに */
+}
+
+.decide-button:hover {
+    background-color: #feb47b;
+}
+
+.decide-button:active {
+    transform: scale(0.95);
+}
+
+/* 決定時のポップアニメーション */
+@keyframes pop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.pop-animation .emoji-display {
+    animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.pop-animation .name-display {
+    animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.1s forwards;
+    /* 少し遅らせてアニメーション */
+    opacity: 0;
+    /* 最初は隠しておく */
+}
